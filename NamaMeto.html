@@ -1210,26 +1210,29 @@
                         </label>
                     </div>
                     <!-- カウントイン 1行（コンパクト） -->
-                    <div style="display:flex; align-items:flex-end; gap:5px; font-size:0.82rem; flex-wrap:nowrap;">
-                        <span style="font-weight:bold; white-space:pre; flex-shrink:0; opacity:0.8; font-size:0.75rem; line-height:1.3; padding-bottom:3px;" data-i18n="label_precount">予備拍&#10;カウントイン:</span>
-                        <select id="precountMode" onchange="updatePrecountUI()" style="font-size:0.8rem; padding:0 3px; height:32px; border:1px solid var(--dot-weak); border-radius:6px; background:var(--surface-color); color:var(--text-color); flex-shrink:0; width:auto; box-sizing:border-box;">
+                    <div style="display:flex; align-items:flex-end; gap:3px; font-size:0.82rem; flex-wrap:nowrap;">
+                        <span style="font-weight:bold; white-space:pre; flex-shrink:0; opacity:0.8; font-size:0.72rem; line-height:1.3; padding-bottom:3px;" data-i18n="label_precount">予備拍&#10;カウントイン:</span>
+                        <span class="help-target" style="position:relative; display:inline-flex; flex-shrink:0;" data-help="help_precount_mode" data-help-pos="下">
+                            <div class="help-tip center-tip tip-arrow-up" style="top:calc(100% + 8px);" data-i18n="help_precount_mode">自動は「最低時間」から予備拍の小節数を計算します。手動は小節数を直接指定します</div>
+                            <select id="precountMode" onchange="updatePrecountUI()" style="font-size:0.8rem; padding:0 3px; height:32px; border:1px solid var(--dot-weak); border-radius:6px; background:var(--surface-color); color:var(--text-color); width:auto; box-sizing:border-box;">
                             <option value="auto" selected data-i18n="precount_auto">自動</option>
                             <option value="manual" data-i18n="precount_manual">手動</option>
                             <option value="off" data-i18n="precount_off">オフ</option>
-                        </select>
-                        <div class="help-target" id="precountAutoSettings" style="display:inline-flex; align-items:flex-end; gap:4px; flex-shrink:0; margin-left:0.5em;" data-help="help_min_time" data-help-pos="下">
+                            </select>
+                        </span>
+                        <div class="help-target" id="precountAutoSettings" style="display:inline-flex; align-items:flex-end; gap:3px; flex-shrink:0; margin-left:0.2em;" data-help="help_min_time" data-help-pos="下">
                             <div class="help-tip center-tip tip-arrow-up" style="top:calc(100% + 8px);" data-i18n="help_min_time">BPMや拍子から自動計算される予備拍の「最低秒数」です</div>
                             <div style="display:flex; flex-direction:column; align-items:center; gap:1px;">
                                 <span style="opacity:0.7; font-size:0.68rem; white-space:nowrap; line-height:1;" data-i18n="precount_min_sec">最低時間</span>
-                                <input type="number" id="precountSec" class="scroll-number" value="2.5" step="0.5" min="0" style="width:66px; font-size:0.8rem; height:32px; box-sizing:border-box; background:var(--surface-color); color:var(--text-color);" onchange="saveCurrentState(); updatePrecountDisp();">
+                                <input type="number" id="precountSec" class="scroll-number" value="2.5" step="0.5" min="0" style="width:54px; font-size:0.8rem; height:32px; box-sizing:border-box; background:var(--surface-color); color:var(--text-color);" onchange="saveCurrentState(); updatePrecountDisp();">
                             </div>
                             <span style="opacity:0.7; font-size:0.75rem; padding-bottom:6px;" data-i18n="unit_sec">秒</span>
                         </div>
-                        <div id="precountManualSettings" style="display:none; align-items:flex-end; gap:4px; flex-shrink:0; margin-left:0.5em;">
+                        <div id="precountManualSettings" style="display:none; align-items:flex-end; gap:3px; flex-shrink:0; margin-left:0.2em;">
                             <input type="number" id="precountBars" class="scroll-number" value="1" min="1" max="8" style="width:44px; font-size:0.8rem; height:32px; box-sizing:border-box;" onchange="updatePrecountDisp()">
                             <span style="opacity:0.7; font-size:0.75rem; padding-bottom:6px;" data-i18n="unit_bars_short">小節</span>
                         </div>
-                        <span id="precountDisp" style="white-space:nowrap; flex-shrink:0; font-size:0.82rem; padding-bottom:4px;"></span>
+                        <span id="precountDisp" style="flex-shrink:0; font-size:0.82rem; line-height:1.1; padding-bottom:0;"></span>
                     </div>
                 </div>
             </div>
@@ -1469,6 +1472,8 @@
         <div class="intro-close"><button onclick="toggleChangelog()">✕ 閉じる</button></div>
         <div class="cl-body">
 
+            <p class="cl-ver">Z337M</p>
+            <p class="cl-desc">再生モードのカウントイン設定で「現在 ○小節」の表示が枠からはみ出していたのを、2行表示にして収まるよう直しました。あわせて「最低時間」の入力欄も少し細くしました。チュートリアル「小節群の編集」に「小節番号ずらす」の解説（弱起・楽章ごとの番号リセット・カウント専用の小節群を数えない使い方）と、rit./accel.の小節群では「カウント」と「細かく刻む」を一緒に入れるのがおすすめ、という作者のおすすめを追加しました。</p>
             <p class="cl-ver">Z336M</p>
             <p class="cl-desc">楽曲のファイル管理で、最後に選んでいたフォルダを覚えて、次に開いた時もそのフォルダから表示するようにしました。また、フォルダの帯の下に細いバーを追加しました。横にスクロールできる時は、つまみの位置と長さで今どの辺りを見ているかが分かります。</p>
             <p class="cl-ver">Z335M</p>
@@ -2420,8 +2425,8 @@
             custom_sound_h: "高", custom_sound_m: "中", custom_sound_l: "低", label_custom_file: "ファイル", label_custom_offset: "タイミング", label_custom_vol: "音量",
             help_song_title: "※ 小節群とは：", help_song_text: "同じテンポや拍子が続く、ひとまとまりの区間のことです。小節群を組み合わせることで一曲まるまる練習できるメトロノームを作成できます。小節群ごとに名前をつける事ができ、リハーサルマーク(練習記号)やAメロなどの目印をつけられ、再生モードで「読み上げ」をオンにすると声の合図も入ります。名前が未入力なら小節番号が自動で入ります。", tab_play_mode: "▶ 再生モード", tab_edit_mode: "✎ 作成編集モード",
             help_song_picker: "ドラムロールを回して再生開始位置を決めます", label_play_start: "▶ 再生開始位置（小節群 / 小節）", help_score_view: "🎼 作成した小節群が並びます。タップで選択！長押しで内容確認！",
-            label_precount: "予備拍\nカウントイン:", precount_auto: "自動 (時間計算)", precount_manual: "手動 (小節数)", precount_off: "オフ",
-            precount_min_sec: "最低時間:", unit_sec: "秒", help_min_time: "BPMや拍子から自動計算される予備拍の「最低秒数」です", help_tts: "Aメロ等、数字以外の小節群の名前を読み上げます", label_tts: "🔊 音声読み上げ",
+            label_precount: "予備拍\nカウントイン:", precount_auto: "自動", precount_manual: "手動", precount_off: "オフ",
+            precount_min_sec: "最低時間:", unit_sec: "秒", help_precount_mode: "自動は「最低時間」から予備拍の小節数を計算します。手動は小節数を直接指定します", help_min_time: "BPMや拍子から自動計算される予備拍の「最低秒数」です", help_tts: "Aメロ等、数字以外の小節群の名前を読み上げます", label_tts: "🔊 音声読み上げ",
             help_song_form: "ここで小節群の内容を入力します", btn_load_form: "▲ 選択中を読み込み <span style='color:#ff6b6b;'>▽</span>", btn_clear_form: "▼ 入力内容クリア ▼",
             overlay_multi_mode: "複数選択モード中", overlay_tap_cancel: "ここをタップで解除",
             overlay_copy_mode: "📄 コピーモード中", overlay_tap_cancel_copy: "ここをタップで解除（貼り付けは上の挿入ボタン）",
@@ -2434,7 +2439,7 @@
             btn_bar_shift: "小節番号ずらす", title_bar_shift: "小節番号をずらす", desc_bar_shift: "この小節群以降の小節番号を指定した数だけずらします。マイナスも入力できます。", desc_bar_shift_ex: "──使い方の例──<br>・弱起の曲で0小節目から始める<br>・第二楽章でカウントをリセットする<br>・フェルマータの後、間をあけて入るために読み上げカウント専用の小節群を挟む", btn_apply: "適用",
             label_wake_lock_text: "スリープ防止", wake_lock_on: "オン（有効）", wake_lock_off: "オフ", wake_lock_unsupported: "このブラウザは非対応です", label_ext_input: "外部機器の設定", btn_ext_input_set: "設定する", ext_input_none: "未設定", ext_input_waiting: "入力待ち… 機器のボタンやキーを押してください", btn_ext_retry: "再設定",
             title_load_song: "楽曲の読み込み", sort_name: "名前でソート", sort_date: "日時でソート",
-            alert_loaded: " を読込ました。", alert_load_fail: "読込失敗", alert_no_data: "データがありません", alert_multi_del: " 個の小節群を削除しますか？", alert_single_del: "選択中の小節群を削除しますか？", alert_clear_all: "表示中の楽譜がすべてクリアされます。よろしいですか？", alert_saved: "保存しました！", alert_del_file: "この楽曲データを削除しますか？", msg_no_song: "保存された楽曲はありません。", str_now: "(現在: ", str_bar: "小節)", str_untitled: "無題の楽曲",
+            alert_loaded: " を読込ました。", alert_load_fail: "読込失敗", alert_no_data: "データがありません", alert_multi_del: " 個の小節群を削除しますか？", alert_single_del: "選択中の小節群を削除しますか？", alert_clear_all: "表示中の楽譜がすべてクリアされます。よろしいですか？", alert_saved: "保存しました！", alert_del_file: "この楽曲データを削除しますか？", msg_no_song: "保存された楽曲はありません。", str_now: "現在", str_bar: "小節", str_untitled: "無題の楽曲",
             btn_start: "スタート", btn_stop: "ストップ",
             btn_export_full: "フルエクスポート (.nmf)", btn_export_song: "[外部出力]単曲エクスポート(.nm1)", btn_export_sound: "音色エクスポート (.nms)", btn_import: "インポート (.nmf / .nm1 / .nms)", btn_import_song_nm1: "[外部入力]単曲インポート(.nm1)", btn_export_song_settings: "単曲エクスポート (.nm1)", btn_download: "ダウンロード", btn_export_file: "書き出し", prompt_filename: "ファイル名を入力", alert_imported: "インポート完了しました", title_import_nmf: "フルインポート設定", title_import_nms: "音色インポート", chk_metro: "メトロノーム設定・プリセット", chk_sound: "オリジナル音色", chk_song: "楽曲データ (追加)", btn_exec_import: "実行", help_export: "💾 データをファイルにバックアップ・復元します", help_custom_bpm: "⚡ メトロノームタブの固定増減ボタンの値を変更できます", help_tts_settings: "🔊 楽曲モードの読み上げ音声を調整します\n詳細設定では「何を読み上げるか」を選べます", label_tts_rate: "速さ:", label_tts_pitch: "高さ:", btn_tts_preview: "試聴",
             unit_bars_short: "小節",
@@ -2588,8 +2593,8 @@
             custom_sound_h: "H", custom_sound_m: "M", custom_sound_l: "L", label_custom_file: "File", label_custom_offset: "Offset", label_custom_vol: "Volume",
             help_song_title: "※ What is a 'Measure Group'?", help_song_text: "It's a section with the same tempo and time signature. Chain them together to build a full practice metronome for an entire song. Each group can be named — like a rehearsal mark or 'Verse A' — and if TTS is enabled, the name will be announced aloud. When left unnamed, the measure number is used automatically.", tab_play_mode: "▶ Play Mode", tab_edit_mode: "✎ Edit Mode",
             help_song_picker: "Scroll to set the starting playback position", label_play_start: "▶ Start Position (Group / Measure)", help_score_view: "🎼 Your measure groups appear here. Tap to select, long-press to preview!",
-            label_precount: "Count-in:", precount_auto: "Auto (Time)", precount_manual: "Manual (Bars)", precount_off: "Off",
-            precount_min_sec: "Min Time:", unit_sec: "sec", help_min_time: "Minimum duration for auto-calculated count-in.", help_tts: "Reads out group names that are not numbers.", label_tts: "🔊 Voice (TTS)",
+            label_precount: "Count-in:", precount_auto: "Auto", precount_manual: "Manual", precount_off: "Off",
+            precount_min_sec: "Min Time:", unit_sec: "sec", help_precount_mode: "Auto calculates the count-in bars from Min Time. Manual sets the number of bars directly.", help_min_time: "Minimum duration for auto-calculated count-in.", help_tts: "Reads out group names that are not numbers.", label_tts: "🔊 Voice (TTS)",
             help_song_form: "Configure settings here and 'Add' to build sheet", btn_load_form: "▲ Load Selected <span style='color:#ff6b6b;'>▽</span>", btn_clear_form: "▼ Clear Inputs ▼",
             overlay_multi_mode: "Multi-Select Mode", overlay_tap_cancel: "Tap here to exit",
             overlay_copy_mode: "📄 Copy Mode", overlay_tap_cancel_copy: "Tap here to exit (Paste using buttons below)",
@@ -2602,7 +2607,7 @@
             btn_bar_shift: "Shift Bar No.", title_bar_shift: "Shift Bar Numbers", desc_bar_shift: "Shift the bar numbers from this group onward by the specified amount. Negative values are allowed.", desc_bar_shift_ex: "Examples:<br>· Start from bar 0 for a pickup (anacrusis)<br>· Reset the count for a new movement<br>· Insert a silent group for a fermata gap with spoken count", btn_apply: "Apply",
             label_wake_lock_text: "Keep Screen On", wake_lock_on: "On (Active)", wake_lock_off: "Off", wake_lock_unsupported: "Not supported in this browser", label_ext_input: "External Device", btn_ext_input_set: "Configure", ext_input_none: "Not configured", ext_input_waiting: "Waiting for input… Press a button or key on your device", btn_ext_retry: "Retry",
             title_load_song: "Load Song", sort_name: "Sort by Name", sort_date: "Sort by Date",
-            alert_loaded: " loaded.", alert_load_fail: "Load failed.", alert_no_data: "No data available.", alert_multi_del: " groups selected. Delete?", alert_single_del: "Delete selected group?", alert_clear_all: "Clear all sheet data. Are you sure?", alert_saved: "Saved successfully!", alert_del_file: "Delete this song data?", msg_no_song: "No saved songs.", str_now: "(Now: ", str_bar: " bars)", str_untitled: "Untitled Song",
+            alert_loaded: " loaded.", alert_load_fail: "Load failed.", alert_no_data: "No data available.", alert_multi_del: " groups selected. Delete?", alert_single_del: "Delete selected group?", alert_clear_all: "Clear all sheet data. Are you sure?", alert_saved: "Saved successfully!", alert_del_file: "Delete this song data?", msg_no_song: "No saved songs.", str_now: "Now", str_bar: " bars", str_untitled: "Untitled Song",
             btn_start: "START", btn_stop: "STOP",
             btn_export_full: "Full Export (.nmf)", btn_export_song: "[External Output] Export Song (.nm1)", btn_export_sound: "Export Sound (.nms)", btn_import: "Import (.nmf/.nm1/.nms)", btn_import_song_nm1: "[External Input] Import Song (.nm1)", btn_export_song_settings: "Export Song (.nm1)", btn_download: "Download", btn_export_file: "Export", prompt_filename: "Enter file name", alert_imported: "Import completed", title_import_nmf: "Full Import Settings", title_import_nms: "Import Sound", chk_metro: "Metronome & Presets", chk_sound: "Custom Sounds", chk_song: "Song Data (Append)", btn_exec_import: "Execute", help_export: "💾 Backup and restore your data", help_custom_bpm: "⚡ Customize the fixed BPM increment buttons in the Metronome tab", help_tts_settings: "🔊 Adjust the text-to-speech voice for Song Mode\nIn Advanced settings, you can choose what gets read aloud", label_tts_rate: "Rate:", label_tts_pitch: "Pitch:", btn_tts_preview: "Preview",
             unit_bars_short: "bars",
@@ -6796,7 +6801,7 @@ const savedRatio = localStorage.getItem('namameto_tempoRatio');
         
         if(m === 'manual') { 
             bars = parseInt(document.getElementById('precountBars').value) || 1; 
-            if(disp1) disp1.innerHTML = `${preNow}<strong style="font-size:1.1em; color:var(--primary-color);">${bars}</strong>${preBar}`; 
+            if(disp1) disp1.innerHTML = `${preNow}<br><strong style="font-size:1.1em; color:var(--primary-color);">${bars}</strong>${preBar}`; 
         } 
         else if(m === 'auto') { 
             const s = songData[sIdx];
@@ -6820,7 +6825,7 @@ const savedRatio = localStorage.getItem('namameto_tempoRatio');
             if (bDur <= 0) bDur = 1;
             const tSec = parseFloat(document.getElementById('precountSec').value) || 2.5; 
             bars = Math.ceil(tSec / bDur) || 1; 
-            if(disp1) disp1.innerHTML = `${preNow}<strong style="font-size:1.1em; color:var(--primary-color);">${bars}</strong>${preBar}`; 
+            if(disp1) disp1.innerHTML = `${preNow}<br><strong style="font-size:1.1em; color:var(--primary-color);">${bars}</strong>${preBar}`; 
         }
     }
 

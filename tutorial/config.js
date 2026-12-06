@@ -47,11 +47,13 @@ window.NAMA_TUTORIAL_CONFIG = {
       ]
     },
     {
-      id: 'edit', page: 'song-edit', title: '小節群の編集', desc: '小節群の中身を作る・変える', icon: 'thinking', since: 6,
+      id: 'edit', page: 'song-edit', title: '小節群の編集', desc: '小節群の中身を作る・変える', icon: 'thinking', since: 7,
       steps: [
         { page: 'song-edit', pose: 'wave', text: '小節群の編集の章ナマ。「作成編集モード」の画面で、小節群の中身を1つずつ決めていきナマ。この章で変えた内容は、終わったら元に戻りナマ。' },
         { page: 'song-edit', target: '#scoreTrack .score-block', mode: 'tap', pose: 'point', text: 'これが小節群ナマ。押して選ぶと、下の欄にその中身が出て、直せるようになりナマ。長押しで中身の確認、選んだ小節群の両脇の◀▶で並べ替えもできナマ。' },
         { page: 'song-edit', target: '#editName', mode: 'free', pose: 'point', text: '小節群の名前ナマ。Aメロやサビ、練習記号などを入れておくと見分けが付きやすいナマ。空欄なら小節番号が自動で入りナマ。' },
+        { page: 'song-edit', target: '#barShiftBtn', mode: 'tap', pose: 'point', text: '「小節番号ずらす」ナマ。名前の横のこのボタンから、この小節群以降の小節番号を、指定した数だけまとめてずらせナマ。押して開いてみるナマ。閉じる時はキャンセルナマ。' },
+        { page: 'song-edit', pose: 'thinking', text: '応用が効くボタンでナマ。弱起の曲では、最初の小節群をずらして0小節目から始めると、番号が楽譜と揃いナマ。\nフェルマータの後などに仕切り直しの読み上げカウント専用の小節群を挟んだ時は、その分を小節数に数えさせないこともできナマ。\n複数の楽章をつなげる時は、次の楽章の頭で番号をリセットするのにも使いナマ。' },
         { page: 'song-edit', target: '#editBpm', mode: 'free', pose: 'point', text: '選んだ小節群のテンポはここナマ。試しに変えてみるナマ。' },
         { page: 'song-edit', target: ['#editBars', '#editTimeSigNum', '#editTimeSigDen'], mode: 'free', pose: 'point', text: '小節数と拍子ナマ。小節数の分だけ再生したら、次の小節群へ進みナマ。拍子は分数の形で入れナマ。' },
         { page: 'song-edit', target: '#editClick', mode: 'tap', pose: 'point', text: '「細かく刻む」ナマ。入れると、拍の合間に細かいガイド音が追加されて、リズムが取りやすくなりナマ。実際にチェックを入れてみるナマ。' },
@@ -60,6 +62,7 @@ window.NAMA_TUTORIAL_CONFIG = {
         { page: 'song-edit', target: '#editCountEnabled', mode: 'tap', pose: 'point', text: '「カウント」ナマ。入れた小節群では、再生中に声で拍を数えナマ。チェックを入れてみるナマ。' },
         { page: 'song-edit', target: '#editRitToggle', mode: 'tap', pose: 'point', text: '「rit. / accel.」ナマ。小節群の中で、だんだん遅くしたり速くしたりする設定ナマ。チェックを入れてみるナマ。' },
         { page: 'song-edit', target: '#editRitPanel', mode: 'free', pose: 'point', prepare: 'prepareRitPanel', text: '開いた欄では、着地点のテンポを決められナマ。\n「次のテンポ」を自動にすると、次の小節群のテンポへ滑らかにつながりナマ。変わり方のカーブも選べナマ。\n試しに、到着BPMの数字やカーブを変えてみるナマ。' },
+        { page: 'song-edit', target: ['#editClick', '#editCountEnabled'], pose: 'thumbs_up', text: '作者からのおすすめナマ。rit.やaccel.でテンポがだんだん変わる小節群では、「カウント」と「細かく刻む」も一緒に入れておくと分かりやすいナマ。声の数えと細かいガイド音があると、速さの変化についていきやすくなりナマ。' },
         { page: 'song-edit', target: ['#multiSelBtn', '#repeatBtn', '#copyBtn', '#trashBtn'], pose: 'point', text: '小節群の並びの右にある4つのボタンも大事ナマ。☑は複数選択、𝄆はリピート設定、📄はコピー（貼り付けは上の挿入ボタンから）、🗑️は削除ナマ。' },
         { page: 'song-edit', target: ['#btnInsertBefore', '#btnInsertAdd'], pose: 'point', text: '新しい小節群の挿入はこの2つナマ。「前」は選んでいる小節群の前へ、「末尾」は末尾へ足しナマ。' },
         { page: 'song-edit', pose: 'sparkle', prepare: 'copyAppUrlForAi', text: '最後に応用編ナマ。小節群を1つずつ手で作る代わりに、AIに作ってもらう手もありナマ。\n楽譜の写真や、曲の構成メモ（どこから何小節で、何拍子で、テンポはいくつか、という全体像が分かるもの）を、Meta社のAI「Muse」に見せると、小節群のデータを自動で作ってもらえナマ。\nその時に、このアプリのURLも一緒に渡すのがコツナマ。このアプリは1つのファイルでできていて、URLを開けば中身が全部読めるので、Museがデータの形式を読み取れナマ。\nURLは、この案内を開いた時に自動でコピーしてあるので、そのまま貼り付けられナマ（コピーできていない時は、下のURLを長押しなどでコピーするナマ）。\nhttps://nama1223.com/NamaMeto/NamaMeto.html' },
@@ -136,11 +139,13 @@ window.NAMA_TUTORIAL_CONFIG = {
         ]
       },
       {
-        id: 'edit', page: 'song-edit', title: 'Editing measure groups', desc: 'Make and change what is inside a measure group', icon: 'thinking', since: 6,
+        id: 'edit', page: 'song-edit', title: 'Editing measure groups', desc: 'Make and change what is inside a measure group', icon: 'thinking', since: 7,
         steps: [
           { page: 'song-edit', pose: 'wave', text: 'The measure group editing chapter, nama. On the Create/Edit Mode screen, you decide what is inside each measure group, one by one, nama. Anything you change in this chapter goes back to how it was at the end, nama.' },
           { page: 'song-edit', target: '#scoreTrack .score-block', mode: 'tap', pose: 'point', text: 'This is a measure group, nama. Tap to select it, and its contents appear in the panel below, ready to edit, nama. Long-press to check the contents, and the ◀▶ on both sides of a selected group reorder it, nama.' },
           { page: 'song-edit', target: '#editName', mode: 'free', pose: 'point', text: 'The measure group\'s name, nama. A verse, a chorus, or a rehearsal mark makes groups easy to tell apart, nama. Leave it empty and the measure number goes in automatically, nama.' },
+          { page: 'song-edit', target: '#barShiftBtn', mode: 'tap', pose: 'point', text: '\'Shift bar numbers\', nama. This button next to the name shifts the bar numbers of this group and every group after it by the amount you set, nama. Tap it and take a look, nama. Use Cancel to close it, nama.' },
+          { page: 'song-edit', pose: 'thinking', text: 'It has many uses, nama. For a song with a pickup (anacrusis), shift the first group so the count starts at bar 0 and the numbers match the score, nama.\nWhen you insert a group that only speaks a fresh count, for example after a fermata, you can keep that group out of the bar count, nama.\nAnd when you join several movements together, you can reset the numbers at the start of the next movement, nama.' },
           { page: 'song-edit', target: '#editBpm', mode: 'free', pose: 'point', text: 'The tempo of the selected measure group is here, nama. Try changing it, nama.' },
           { page: 'song-edit', target: ['#editBars', '#editTimeSigNum', '#editTimeSigDen'], mode: 'free', pose: 'point', text: 'The number of measures and the time signature, nama. After playing that many measures, it moves on to the next measure group, nama. Enter the time signature as a fraction, nama.' },
           { page: 'song-edit', target: '#editClick', mode: 'tap', pose: 'point', text: '"Guide Clicks", nama. Turn it on and fine guide notes are added between the beats, making the rhythm easier to follow, nama. Try checking it, nama.' },
@@ -149,6 +154,7 @@ window.NAMA_TUTORIAL_CONFIG = {
           { page: 'song-edit', target: '#editCountEnabled', mode: 'tap', pose: 'point', text: 'The 🔊 count (the checkbox labeled カウント）, nama. In a group with this on, the beats are counted aloud during playback, nama. Try checking it, nama.' },
           { page: 'song-edit', target: '#editRitToggle', mode: 'tap', pose: 'point', text: '"rit. / accel.", nama. Settings to gradually slow down or speed up inside the measure group, nama. Try checking it, nama.' },
           { page: 'song-edit', target: '#editRitPanel', mode: 'free', pose: 'point', prepare: 'prepareRitPanel', text: 'In the panel that opened, you set the Target BPM, nama.\nWith "Move to next tempo" set to Auto, it connects smoothly to the next measure group\'s tempo, nama. You can also pick the Curve, nama.\nTry changing the Target BPM or the Curve, nama.' },
+          { page: 'song-edit', target: ['#editClick', '#editCountEnabled'], pose: 'thumbs_up', text: 'A tip from the author, nama. For a group where the tempo gradually changes with rit. or accel., turn on \'Count\' and \'Click\' as well, nama. The spoken count and the fine guide clicks make the changing speed much easier to follow, nama.' },
           { page: 'song-edit', target: ['#multiSelBtn', '#repeatBtn', '#copyBtn', '#trashBtn'], pose: 'point', text: 'The four buttons to the right of the measure group row matter too, nama. ☑ is multi-select, 𝄆 is "Repeat Settings", 📄 is copy (paste from the insert buttons above), and 🗑️ is delete, nama.' },
           { page: 'song-edit', target: ['#btnInsertBefore', '#btnInsertAdd'], pose: 'point', text: 'Inserting a new measure group is these two, nama. "New Insert (Before)" adds one before the selected group, and "New Insert (End)" adds one at the end, nama.' },
           { page: 'song-edit', pose: 'sparkle', prepare: 'copyAppUrlForAi', text: 'Last, an advanced trick, nama. Instead of building measure groups by hand, you can have an AI make them, nama.\nShow a photo of the score, or a memo of the song\'s structure (something that shows the whole picture — where sections start, how many measures, what time signature, what tempo) to Meta\'s AI "Muse", and it can build the measure group data for you, nama.\nThe trick is to pass this app\'s URL along with it, nama. This app is made of a single file, so opening the URL lets Muse read everything inside and work out the data format, nama.\nThe URL was copied automatically when you opened this guide, so you can paste it as is, nama (if the copy did not happen, long-press the URL below to copy it, nama).\nhttps://nama1223.com/NamaMeto/NamaMeto.html' },
