@@ -428,7 +428,7 @@
         .dark-overlay { display: none; position: absolute; top: -5px; left: -5px; width: calc(100% + 10px); height: calc(100% + 10px); background: rgba(0,0,0,0.7); color: white; flex-direction: column; justify-content: center; align-items: center; z-index: 20; border-radius: 8px; font-size: 1.5rem; font-weight: bold; cursor: pointer; backdrop-filter: blur(2px); text-align: center; }
         .dark-overlay.active { display: flex; }
 
-        .song-play-settings { background: var(--bg-color); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--dot-weak); margin-bottom: 10px; width: 100%; box-sizing: border-box; }
+        .song-play-settings { background: var(--bg-color); padding: 9px 12px; border-radius: 8px; border: 1px solid var(--dot-weak); margin-bottom: 10px; width: 100%; box-sizing: border-box; }
         .picker-container { display: flex; justify-content: center; height: 160px; position: relative; margin-bottom: 0; background: var(--surface-color); border-radius: 8px; border: 1px solid var(--dot-weak); overflow: hidden; touch-action: pan-y; cursor: grab; width: 100%; box-sizing: border-box; scroll-snap-type: y mandatory;}
         .picker-container:active { cursor: grabbing; }
         .picker-container.playing-lock { pointer-events: none; opacity: 0.9; }
@@ -1190,7 +1190,7 @@
                 
                 <div class="song-play-settings">
                     <!-- 1行目: 音色（コンパクト幅）+ 読み上げ（右寄せ、大きめ） -->
-                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:2px;">
                         <div class="form-group" style="flex:0 0 auto; margin:0;">
                             <label data-i18n="label_sound" style="font-size:0.75rem; opacity:0.8;">音色</label>
                             <select id="songSoundSelect" onchange="syncSound(this.value)" style="width:auto; min-width:0; text-align:left; background:var(--surface-color); color:var(--text-color);">
@@ -1210,17 +1210,16 @@
                         </label>
                     </div>
                     <!-- カウントイン 1行（コンパクト） -->
-                    <div style="display:flex; align-items:flex-end; gap:3px; font-size:0.82rem; flex-wrap:nowrap;">
-                        <span style="font-weight:bold; white-space:pre; flex-shrink:0; opacity:0.8; font-size:0.72rem; line-height:1.3; padding-bottom:3px;" data-i18n="label_precount">予備拍&#10;カウントイン:</span>
-                        <span class="help-target" style="position:relative; display:inline-flex; flex-shrink:0;" data-help="help_precount_mode" data-help-pos="下">
-                            <div class="help-tip center-tip tip-arrow-up" style="top:calc(100% + 8px);" data-i18n="help_precount_mode">自動は「最低時間」から予備拍の小節数を計算します。手動は小節数を直接指定します</div>
-                            <select id="precountMode" onchange="updatePrecountUI()" style="font-size:0.8rem; padding:0 3px; height:32px; border:1px solid var(--dot-weak); border-radius:6px; background:var(--surface-color); color:var(--text-color); width:auto; box-sizing:border-box;">
-                            <option value="auto" selected data-i18n="precount_auto">自動</option>
-                            <option value="manual" data-i18n="precount_manual">手動</option>
+                    <div style="display:flex; align-items:flex-end; gap:2px; font-size:0.82rem; flex-wrap:nowrap;">
+                        <div style="display:flex; flex-direction:column; align-items:flex-start; gap:0; flex-shrink:0;">
+                            <span style="opacity:0.7; font-size:0.68rem; white-space:nowrap; line-height:0.9;" data-i18n="label_precount">予備拍カウントイン:</span>
+                            <select id="precountMode" onchange="updatePrecountUI()" style="font-size:0.78rem; padding:0 3px; height:32px; border:1px solid var(--dot-weak); border-radius:6px; background:var(--surface-color); color:var(--text-color); width:auto; box-sizing:border-box;">
+                            <option value="auto" selected data-i18n="precount_auto">自動 (時間で決める)</option>
+                            <option value="manual" data-i18n="precount_manual">手動 (小節数を入力)</option>
                             <option value="off" data-i18n="precount_off">オフ</option>
                             </select>
-                        </span>
-                        <div class="help-target" id="precountAutoSettings" style="display:inline-flex; align-items:flex-end; gap:3px; flex-shrink:0; margin-left:0.2em;" data-help="help_min_time" data-help-pos="下">
+                        </div>
+                        <div class="help-target" id="precountAutoSettings" style="display:inline-flex; align-items:flex-end; gap:3px; flex-shrink:0; margin-left:0;" data-help="help_min_time" data-help-pos="下">
                             <div class="help-tip center-tip tip-arrow-up" style="top:calc(100% + 8px);" data-i18n="help_min_time">BPMや拍子から自動計算される予備拍の「最低秒数」です</div>
                             <div style="display:flex; flex-direction:column; align-items:center; gap:1px;">
                                 <span style="opacity:0.7; font-size:0.68rem; white-space:nowrap; line-height:1;" data-i18n="precount_min_sec">最低時間</span>
@@ -1228,7 +1227,7 @@
                             </div>
                             <span style="opacity:0.7; font-size:0.75rem; padding-bottom:6px;" data-i18n="unit_sec">秒</span>
                         </div>
-                        <div id="precountManualSettings" style="display:none; align-items:flex-end; gap:3px; flex-shrink:0; margin-left:0.2em;">
+                        <div id="precountManualSettings" style="display:none; align-items:flex-end; gap:3px; flex-shrink:0; margin-left:0;">
                             <input type="number" id="precountBars" class="scroll-number" value="1" min="1" max="8" style="width:44px; font-size:0.8rem; height:32px; box-sizing:border-box;" onchange="updatePrecountDisp()">
                             <span style="opacity:0.7; font-size:0.75rem; padding-bottom:6px;" data-i18n="unit_bars_short">小節</span>
                         </div>
@@ -1472,6 +1471,8 @@
         <div class="intro-close"><button onclick="toggleChangelog()">✕ 閉じる</button></div>
         <div class="cl-body">
 
+            <p class="cl-ver">Z338M</p>
+            <p class="cl-desc">カウントイン設定の並びを整え直しました。「予備拍カウントイン」の見出しを選択肢の上に移し、選択肢は「自動 (時間で決める)」「手動 (小節数を入力)」と説明入りに戻しました。前回足したモード説明の吹き出しは、ヘルプ表示で他の吹き出しと重なって見づらかったので取りやめました。</p>
             <p class="cl-ver">Z337M</p>
             <p class="cl-desc">再生モードのカウントイン設定で「現在 ○小節」の表示が枠からはみ出していたのを、2行表示にして収まるよう直しました。あわせて「最低時間」の入力欄も少し細くしました。チュートリアル「小節群の編集」に「小節番号ずらす」の解説（弱起・楽章ごとの番号リセット・カウント専用の小節群を数えない使い方）と、rit./accel.の小節群では「カウント」と「細かく刻む」を一緒に入れるのがおすすめ、という作者のおすすめを追加しました。</p>
             <p class="cl-ver">Z336M</p>
@@ -2425,8 +2426,8 @@
             custom_sound_h: "高", custom_sound_m: "中", custom_sound_l: "低", label_custom_file: "ファイル", label_custom_offset: "タイミング", label_custom_vol: "音量",
             help_song_title: "※ 小節群とは：", help_song_text: "同じテンポや拍子が続く、ひとまとまりの区間のことです。小節群を組み合わせることで一曲まるまる練習できるメトロノームを作成できます。小節群ごとに名前をつける事ができ、リハーサルマーク(練習記号)やAメロなどの目印をつけられ、再生モードで「読み上げ」をオンにすると声の合図も入ります。名前が未入力なら小節番号が自動で入ります。", tab_play_mode: "▶ 再生モード", tab_edit_mode: "✎ 作成編集モード",
             help_song_picker: "ドラムロールを回して再生開始位置を決めます", label_play_start: "▶ 再生開始位置（小節群 / 小節）", help_score_view: "🎼 作成した小節群が並びます。タップで選択！長押しで内容確認！",
-            label_precount: "予備拍\nカウントイン:", precount_auto: "自動", precount_manual: "手動", precount_off: "オフ",
-            precount_min_sec: "最低時間:", unit_sec: "秒", help_precount_mode: "自動は「最低時間」から予備拍の小節数を計算します。手動は小節数を直接指定します", help_min_time: "BPMや拍子から自動計算される予備拍の「最低秒数」です", help_tts: "Aメロ等、数字以外の小節群の名前を読み上げます", label_tts: "🔊 音声読み上げ",
+            label_precount: "予備拍カウントイン:", precount_auto: "自動 (時間で決める)", precount_manual: "手動 (小節数を入力)", precount_off: "オフ",
+            precount_min_sec: "最低時間:", unit_sec: "秒", help_min_time: "BPMや拍子から自動計算される予備拍の「最低秒数」です", help_tts: "Aメロ等、数字以外の小節群の名前を読み上げます", label_tts: "🔊 音声読み上げ",
             help_song_form: "ここで小節群の内容を入力します", btn_load_form: "▲ 選択中を読み込み <span style='color:#ff6b6b;'>▽</span>", btn_clear_form: "▼ 入力内容クリア ▼",
             overlay_multi_mode: "複数選択モード中", overlay_tap_cancel: "ここをタップで解除",
             overlay_copy_mode: "📄 コピーモード中", overlay_tap_cancel_copy: "ここをタップで解除（貼り付けは上の挿入ボタン）",
@@ -2593,8 +2594,8 @@
             custom_sound_h: "H", custom_sound_m: "M", custom_sound_l: "L", label_custom_file: "File", label_custom_offset: "Offset", label_custom_vol: "Volume",
             help_song_title: "※ What is a 'Measure Group'?", help_song_text: "It's a section with the same tempo and time signature. Chain them together to build a full practice metronome for an entire song. Each group can be named — like a rehearsal mark or 'Verse A' — and if TTS is enabled, the name will be announced aloud. When left unnamed, the measure number is used automatically.", tab_play_mode: "▶ Play Mode", tab_edit_mode: "✎ Edit Mode",
             help_song_picker: "Scroll to set the starting playback position", label_play_start: "▶ Start Position (Group / Measure)", help_score_view: "🎼 Your measure groups appear here. Tap to select, long-press to preview!",
-            label_precount: "Count-in:", precount_auto: "Auto", precount_manual: "Manual", precount_off: "Off",
-            precount_min_sec: "Min Time:", unit_sec: "sec", help_precount_mode: "Auto calculates the count-in bars from Min Time. Manual sets the number of bars directly.", help_min_time: "Minimum duration for auto-calculated count-in.", help_tts: "Reads out group names that are not numbers.", label_tts: "🔊 Voice (TTS)",
+            label_precount: "Count-in:", precount_auto: "Auto (by time)", precount_manual: "Manual (enter bars)", precount_off: "Off",
+            precount_min_sec: "Min Time:", unit_sec: "sec", help_min_time: "Minimum duration for auto-calculated count-in.", help_tts: "Reads out group names that are not numbers.", label_tts: "🔊 Voice (TTS)",
             help_song_form: "Configure settings here and 'Add' to build sheet", btn_load_form: "▲ Load Selected <span style='color:#ff6b6b;'>▽</span>", btn_clear_form: "▼ Clear Inputs ▼",
             overlay_multi_mode: "Multi-Select Mode", overlay_tap_cancel: "Tap here to exit",
             overlay_copy_mode: "📄 Copy Mode", overlay_tap_cancel_copy: "Tap here to exit (Paste using buttons below)",
