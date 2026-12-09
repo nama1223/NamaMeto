@@ -1471,6 +1471,8 @@
         <div class="intro-close"><button onclick="toggleChangelog()">✕ 閉じる</button></div>
         <div class="cl-body">
 
+            <p class="cl-ver">Z339M</p>
+            <p class="cl-desc">再生モードのカウントイン設定で「現在 ○小節」の表示を、2行表示から1行表示に戻しました。</p>
             <p class="cl-ver">Z338M</p>
             <p class="cl-desc">カウントイン設定の並びを整え直しました。「予備拍カウントイン」の見出しを選択肢の上に移し、選択肢は「自動 (時間で決める)」「手動 (小節数を入力)」と説明入りに戻しました。前回足したモード説明の吹き出しは、ヘルプ表示で他の吹き出しと重なって見づらかったので取りやめました。</p>
             <p class="cl-ver">Z337M</p>
@@ -6802,7 +6804,7 @@ const savedRatio = localStorage.getItem('namameto_tempoRatio');
         
         if(m === 'manual') { 
             bars = parseInt(document.getElementById('precountBars').value) || 1; 
-            if(disp1) disp1.innerHTML = `${preNow}<br><strong style="font-size:1.1em; color:var(--primary-color);">${bars}</strong>${preBar}`; 
+            if(disp1) disp1.innerHTML = `${preNow} <strong style="font-size:1.1em; color:var(--primary-color);">${bars}</strong>${preBar}`; 
         } 
         else if(m === 'auto') { 
             const s = songData[sIdx];
@@ -6826,7 +6828,7 @@ const savedRatio = localStorage.getItem('namameto_tempoRatio');
             if (bDur <= 0) bDur = 1;
             const tSec = parseFloat(document.getElementById('precountSec').value) || 2.5; 
             bars = Math.ceil(tSec / bDur) || 1; 
-            if(disp1) disp1.innerHTML = `${preNow}<br><strong style="font-size:1.1em; color:var(--primary-color);">${bars}</strong>${preBar}`; 
+            if(disp1) disp1.innerHTML = `${preNow} <strong style="font-size:1.1em; color:var(--primary-color);">${bars}</strong>${preBar}`; 
         }
     }
 
