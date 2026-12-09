@@ -1211,8 +1211,8 @@
                     </div>
                     <!-- カウントイン 1行（コンパクト） -->
                     <div style="display:flex; align-items:flex-end; gap:2px; font-size:0.82rem; flex-wrap:nowrap;">
-                        <div style="display:flex; flex-direction:column; align-items:flex-start; gap:0; flex-shrink:0;">
-                            <span style="opacity:0.7; font-size:0.68rem; white-space:nowrap; line-height:0.9;" data-i18n="label_precount">予備拍カウントイン:</span>
+                        <div style="display:flex; flex-direction:column; align-items:flex-start; gap:2px; flex-shrink:0;">
+                            <span style="opacity:0.7; font-size:0.68rem; white-space:nowrap; line-height:1.1;" data-i18n="label_precount">予備拍カウントイン:</span>
                             <select id="precountMode" onchange="updatePrecountUI()" style="font-size:0.78rem; padding:0 3px; height:32px; border:1px solid var(--dot-weak); border-radius:6px; background:var(--surface-color); color:var(--text-color); width:auto; box-sizing:border-box;">
                             <option value="auto" selected data-i18n="precount_auto">自動 (時間で決める)</option>
                             <option value="manual" data-i18n="precount_manual">手動 (小節数を入力)</option>
@@ -1221,17 +1221,17 @@
                         </div>
                         <div class="help-target" id="precountAutoSettings" style="display:inline-flex; align-items:flex-end; gap:3px; flex-shrink:0; margin-left:0;" data-help="help_min_time" data-help-pos="下">
                             <div class="help-tip center-tip tip-arrow-up" style="top:calc(100% + 8px);" data-i18n="help_min_time">BPMや拍子から自動計算される予備拍の「最低秒数」です</div>
-                            <div style="display:flex; flex-direction:column; align-items:center; gap:1px;">
-                                <span style="opacity:0.7; font-size:0.68rem; white-space:nowrap; line-height:1;" data-i18n="precount_min_sec">最低時間</span>
+                            <div style="display:flex; flex-direction:column; align-items:center; gap:2px;">
+                                <span style="opacity:0.7; font-size:0.68rem; white-space:nowrap; line-height:1.1;" data-i18n="precount_min_sec">最低時間</span>
                                 <input type="number" id="precountSec" class="scroll-number" value="2.5" step="0.5" min="0" style="width:54px; font-size:0.8rem; height:32px; box-sizing:border-box; background:var(--surface-color); color:var(--text-color);" onchange="saveCurrentState(); updatePrecountDisp();">
                             </div>
-                            <span style="opacity:0.7; font-size:0.75rem; padding-bottom:6px;" data-i18n="unit_sec">秒</span>
+                            <span style="opacity:0.7; font-size:0.75rem; height:32px; display:inline-flex; align-items:center;" data-i18n="unit_sec">秒</span>
                         </div>
                         <div id="precountManualSettings" style="display:none; align-items:flex-end; gap:3px; flex-shrink:0; margin-left:0;">
                             <input type="number" id="precountBars" class="scroll-number" value="1" min="1" max="8" style="width:44px; font-size:0.8rem; height:32px; box-sizing:border-box;" onchange="updatePrecountDisp()">
-                            <span style="opacity:0.7; font-size:0.75rem; padding-bottom:6px;" data-i18n="unit_bars_short">小節</span>
+                            <span style="opacity:0.7; font-size:0.75rem; height:32px; display:inline-flex; align-items:center;" data-i18n="unit_bars_short">小節</span>
                         </div>
-                        <span id="precountDisp" style="flex-shrink:0; font-size:0.82rem; line-height:1.1; padding-bottom:0;"></span>
+                        <span id="precountDisp" style="flex-shrink:0; font-size:0.82rem; line-height:1.1; height:32px; display:inline-flex; align-items:center;"></span>
                     </div>
                 </div>
             </div>
@@ -1471,6 +1471,8 @@
         <div class="intro-close"><button onclick="toggleChangelog()">✕ 閉じる</button></div>
         <div class="cl-body">
 
+            <p class="cl-ver">Z340M</p>
+            <p class="cl-desc">再生モードのカウントイン設定で、見出しと入力欄と「現在 ○小節」の縦位置がそろっていなかったのを、行の高さをそろえて整えました。</p>
             <p class="cl-ver">Z339M</p>
             <p class="cl-desc">再生モードのカウントイン設定で「現在 ○小節」の表示を、2行表示から1行表示に戻しました。</p>
             <p class="cl-ver">Z338M</p>
