@@ -5790,6 +5790,7 @@ three/build/three.module.js:
           palm.scale.set(0.95, 0.45, 1.25);
           hand.add(palm);
           var fingerLen = [0.052, 0.062, 0.058, 0.044];
+          var fingers = [];
           for (var fi = 0; fi < 4; fi++) {
             var finger = new THREE.Group();
             var seg = new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0105, fingerLen[fi], 10), skin);
@@ -5800,6 +5801,7 @@ three/build/three.module.js:
             finger.add(seg); finger.add(tip);
             finger.position.set(-0.030 + fi * 0.020, 0.004, -0.045);
             finger.rotation.x = 0.35; // 軽く曲げた形
+            fingers.push(finger);
             hand.add(finger);
           }
           var thumb = new THREE.Group();
@@ -5820,14 +5822,18 @@ three/build/three.module.js:
           cuff.rotation.x = Math.PI / 2;
           cuff.position.set(0, -0.004, 0.075);
           hand.add(cuff);
+          hand.userData.fingers = fingers;
+          hand.userData.thumb = thumb;
           hand.rotation.x = -0.5; // グリップを握った向きに合わせる
           hand.position.set(0, -0.01, -0.03);
           return hand;
         }
-        var grips = [], xrHands = [];
+        var grips = [], xrHands = [], handModels = [];
         for (var gi = 0; gi < 2; gi++) {
           var grip = renderer.xr.getControllerGrip(gi);
-          grip.add(makeHandModel(gi === 0 ? -1 : 1));
+          var handModel = makeHandModel(gi === 0 ? -1 : 1);
+          handModels.push(handModel);
+          grip.add(handModel);
           rig.add(grip);
           grips.push(grip);
           var xrHand = renderer.xr.getHand(gi);
@@ -5879,10 +5885,34 @@ three/build/three.module.js:
             hearts.push(sp);
           }
         }
-        var lastTouchAt = -10, lastTouchPart = "";
+        // グリップ（握り込み）とトリガーで指を曲げる
+        function updateFingerCurl() {
+          if (!renderer.xr.isPresenting) return;
+          var session = renderer.xr.getSession && renderer.xr.getSession();
+          if (!session) return;
+          session.inputSources.forEach(function (src) {
+            if (!src.gamepad || !src.gamepad.buttons) return;
+            var idx = src.handedness === "left" ? 0 : (src.handedness === "right" ? 1 : -1);
+            if (idx < 0 || !handModels[idx]) return;
+            var gripVal = src.gamepad.buttons[1] ? src.gamepad.buttons[1].value : 0;
+            var trigVal = src.gamepad.buttons[0] ? src.gamepad.buttons[0].value : 0;
+            var curl = Math.max(gripVal, trigVal * 0.7);
+            var model = handModels[idx];
+            model.userData.fingers.forEach(function (finger, fi) {
+              var target = 0.35 + curl * (1.05 - fi * 0.06);
+              finger.rotation.x += (target - finger.rotation.x) * 0.35;
+            });
+            var thumb = model.userData.thumb;
+            thumb.rotation.x += ((0.25 + curl * 0.55) - thumb.rotation.x) * 0.35;
+          });
+        }
+        // 触れた瞬間だけ反応し、触れ続けている間は連打しない。
+        // 一度離れてから触れ直すと、また反応する。
+        var touchingNow = {}; // part -> true（現在触れている部位）
+        var lastHeartAt = -10;
         var handWorld = new THREE.Vector3(), handLocal = new THREE.Vector3();
         function checkHandTouch() {
-          if (!renderer.xr.isPresenting) return;
+          if (!renderer.xr.isPresenting) { touchingNow = {}; return; }
           ensureJointSpheres();
           var now = clock.getElapsedTime();
           var sources = grips.slice();
@@ -5891,6 +5921,7 @@ three/build/three.module.js:
               sources.push(hand.joints["index-finger-tip"]);
             }
           });
+          var contact = {}; // part -> worldPos
           for (var i = 0; i < sources.length; i++) {
             sources[i].getWorldPosition(handWorld);
             handLocal.copy(handWorld);
@@ -5902,12 +5933,24 @@ three/build/three.module.js:
             var u = handLocal.x / w + 0.5;
             var v = handLocal.y / curH;
             if (!opaqueAtUV(u, v)) continue;
-            var part = partAtUV(u, v);
-            if (now - lastTouchAt < 2.5 && part === lastTouchPart) return;
-            lastTouchAt = now; lastTouchPart = part;
-            spawnHearts(handWorld);
-            speakPart(part);
-            return;
+            contact[partAtUV(u, v)] = handWorld.clone();
+          }
+          Object.keys(contact).forEach(function (part) {
+            if (!touchingNow[part]) {
+              touchingNow[part] = true;
+              spawnHearts(contact[part]);
+              lastHeartAt = now;
+              speakPart(part);
+            }
+          });
+          Object.keys(touchingNow).forEach(function (part) {
+            if (!contact[part]) delete touchingNow[part];
+          });
+          // 触れ続けている間は、発言なしでハートだけ時々ふわっと出す
+          var parts = Object.keys(contact);
+          if (parts.length && now - lastHeartAt > 1.6) {
+            lastHeartAt = now;
+            spawnHearts(contact[parts[0]]);
           }
         }
         function updateHearts() {
@@ -5964,6 +6007,7 @@ three/build/three.module.js:
           var t = clock.getElapsedTime();
           var dt = t - lastT; lastT = t;
           updateMovement(dt);
+          updateFingerCurl();
           checkHandTouch();
           updateHearts();
 
